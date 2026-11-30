@@ -12,9 +12,9 @@ Wispsy develops Python foundations, composition libraries, frameworks, runtimes 
 
 | Layer | Purpose | Examples |
 | --- | --- | --- |
-| **Foundation** | Parsing, transport, types, data and storage | `astree`, `requ`, `enforce_type`, `backpack` |
+| **Foundation** | Parsing, transport, types, data and storage | `astree`, `requ`, `enforce-type`, `backpack` |
 | **Composition** | Capabilities, workflows and application assembly | `hidden_moves`, `moveset`, `scriptty` |
-| **Framework** | Interfaces, services and runtimes | `expose_api`, `carets`, `spatial_ui`, `echidnae` |
+| **Framework** | Interfaces, services and runtimes | `expose-api`, `carets`, `spatial-ui`, `echidnae` |
 | **Application** | Useful software built from these ideas | `pretty-notebook`, `peaches`, `clownfish` |
 | **Tooling** | Development, packaging and distribution | `evok`, `shimify`, `immunity` |
 
