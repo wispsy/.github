@@ -2,29 +2,27 @@
 
 Small, independently useful tools. Explicit contracts. Larger ideas through composition.
 
-Wispsy develops Python foundations, composition libraries, frameworks, runtimes and applications. Each project owns its public interface and release lifecycle. Integration is intentional, not mandatory.
+Wispsy builds open-source Python tools you can use one at a time or combine into applications. Each project owns its interface and release cycle; no umbrella install is required.
 
+[**Try the live notebook**](https://wispsy.tech/) · [**Choose a tool**](https://wispsy.tech/wiki/choosing) · [**Explore the architecture**](https://github.com/wispsy/wispsy)
 
-<img width="640" height="640" alt="wispsy-woods" src="https://github.com/user-attachments/assets/e3a89b78-58be-4376-a9d1-4c01ca1e6350" />
+### See it in use
 
+[PrettyNB](https://github.com/wispsy/prettynb) turns a directory of interconnected Markdown notes into a notebook you can query, navigate, and publish. It powers wispsy.tech. The published [PrettyNB Web release](https://pypi.org/project/prettynb-web/0.4.0/) has an entirely first-party default Python dependency tree. The [terminal workbench alpha](https://pypi.org/project/prettynb-tui/) is a separate, opt-in package.
+
+<img width="640" height="640" alt="Wispsy woods" src="https://github.com/user-attachments/assets/e3a89b78-58be-4376-a9d1-4c01ca1e6350" />
 
 ### Explore the ecosystem
 
-| Layer | Purpose | Examples |
+| Layer | What it gives you | Examples |
 | --- | --- | --- |
-| **Foundation** | Parsing, transport, types, data and storage | `astree`, `requ`, `enforce-type`, `backpack-store` |
-| **Composition** | Capabilities, workflows and application assembly | `hidden-moves`, `function-sequence` |
-| **Framework** | Interfaces, services and runtimes | `expose-api`, `carets`, `spatial-ui`, `echidnae` |
-| **Application** | Useful software built from these ideas | `pretty-notebook`, `peaches`, `clownfish` |
-| **Tooling** | Development, packaging and distribution | `evok`, `shimify`, `immunity` |
+| [Foundation](https://github.com/search?q=org%3Awispsy+topic%3Awispsy-foundation&type=repositories) | Parsing, validation, authentication, and storage | [parse-rtf](https://github.com/wispsy/parse-rtf), [enforce-type](https://github.com/wispsy/enforce-type), [auth-crypto](https://github.com/wispsy/auth-crypto), [backpack-store](https://github.com/wispsy/backpack-store) |
+| [Composition](https://github.com/search?q=org%3Awispsy+topic%3Awispsy-composition&type=repositories) | Capabilities, workflows, and application assembly | [Hidden Moves](https://github.com/wispsy/hidden-moves), [Function Sequence](https://github.com/wispsy/function-sequence), [Compose Application](https://github.com/wispsy/compose-application) |
+| [Framework](https://github.com/search?q=org%3Awispsy+topic%3Awispsy-framework&type=repositories) | APIs, terminal interfaces, and spatial layouts | [Expose API](https://github.com/wispsy/expose-api), [Carets](https://github.com/wispsy/carets), [Spatial UI](https://github.com/wispsy/spatial-ui) |
+| [Runtime](https://github.com/search?q=org%3Awispsy+topic%3Awispsy-runtime&type=repositories) | App serving, process supervision, messaging, and language runtimes | [Serve ASGI](https://github.com/wispsy/serve-asgi), [Serve Runner](https://github.com/wispsy/serve-runner), [Serve Gateway](https://github.com/wispsy/serve-gateway), [Echidnae](https://github.com/wispsy/echidnae) |
+| [Application](https://github.com/search?q=org%3Awispsy+topic%3Awispsy-application&type=repositories) | Notebooks, terminals, and self-hosted remote access | [PrettyNB](https://github.com/wispsy/prettynb), [Clownfish](https://github.com/wispsy/clownfish), [Anemones](https://github.com/wispsy/anemones) |
+| [Tooling](https://github.com/search?q=org%3Awispsy+topic%3Awispsy-tooling&type=repositories) | Source checks and development tools | [Peaches](https://github.com/wispsy/peaches), [Evok](https://github.com/wispsy/evok), [Shimify](https://github.com/wispsy/shimify) |
 
-
-### Start here
-
-- [Wispsy architecture and reference workflows](https://github.com/wispsy/wispsy)
-- [Application composition](https://github.com/wispsy/compose-application)
-- [All repositories](https://github.com/orgs/wispsy/repositories)
-- [Extended documentation @ wispsy.tech/wiki](https://wispsy.tech/wiki)
-
+[All repositories](https://github.com/orgs/wispsy/repositories) · [Wispsy wiki](https://wispsy.tech/wiki)
 
 **Build small. Compose freely. Explore beyond the ordinary.**
