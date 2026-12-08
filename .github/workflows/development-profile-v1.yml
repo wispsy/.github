@@ -1,0 +1,51 @@
+name: Wispsy Development Profile v1
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: Exact Python minor version targeted by the consumer's Linux lock
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROFILE_PYTHON: ${{ inputs.python-version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: '0.13.9'
+          python-version: ${{ inputs.python-version }}
+          enable-cache: false
+      - name: Install published toolchain wheels
+        run: |
+          uv venv --python "$PROFILE_PYTHON" "$RUNNER_TEMP/evok"
+          cat > "$RUNNER_TEMP/toolchain-requirements.txt" <<'REQUIREMENTS'
+          evok==0.7.0 --hash=sha256:857a953ce3d23655968a80fe15f96861cd224edf5174e83160beb91095e1e77f
+          evok-build==0.1.1 --hash=sha256:f0df1f76efbb00922f0851e694f4e593c642aa6749c565e5a7b6748a55d00f9d
+          REQUIREMENTS
+          uv --no-config pip install --python "$RUNNER_TEMP/evok/bin/python" \
+            --default-index https://pypi.org/simple --only-binary :all: --require-hashes \
+            -r "$RUNNER_TEMP/toolchain-requirements.txt"
+      - name: Qualify the consumer's locked workflow
+        run: |
+          ev="$RUNNER_TEMP/evok/bin/ev"
+          bash scripts/check_native.sh "$ev" "$RUNNER_TEMP/native"
+          "$ev" exec python -c 'from importlib.metadata import version; assert version("peaches") == "0.6.0"'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wispsy-development-profile-v1
+          path: |
+            ${{ runner.temp }}/native/*.json
+            ${{ runner.temp }}/native/evok.lock
+          if-no-files-found: ignore
