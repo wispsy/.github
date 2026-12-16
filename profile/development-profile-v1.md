@@ -1,6 +1,13 @@
 # Wispsy Development Profile v1
 
-The profile pairs Evok 0.7.0, Evok Build 0.1.1 and Peaches 0.6.0 with a repository's existing independent checks. The reusable job provisions a Linux interpreter and installs Evok and Evok Build as published wheels. The consumer pins Peaches in its committed, interpreter-specific lock snapshot.
+The profile combines a pinned native toolchain with a repository's independent checks.
+
+| Workflow input | Evok | Evok Build | Peaches |
+| --- | --- | --- | --- |
+| toolchain: baseline | 0.7.0 | 0.1.1 | 0.6.0 |
+| toolchain: current | 0.8.0 | 0.2.0 | 0.7.0 |
+
+The existing baseline remains the default for locked callers. Select current for newly qualified cohorts and repin the consumer's Peaches lock to 0.7.0. The current Peaches environment requires Python 3.12 or later. Keep independent checks for any lower supported runtime floor. The reusable job provisions a Linux interpreter and installs Evok and Evok Build as published wheels. The consumer pins Peaches in its committed, interpreter-specific lock snapshot.
 
 Call `wispsy/.github/.github/workflows/development-profile-v1.yml` at a reviewed commit SHA, passing the Python minor version used by the Linux lock. Run the caller on pull requests and pushes to its default branch. The workflow needs read access to repository contents.
 
