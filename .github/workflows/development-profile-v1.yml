@@ -7,6 +7,10 @@ on:
         description: Exact Python minor version targeted by the consumer's Linux lock
         type: string
         required: true
+      toolchain:
+        description: Select the pinned baseline or current native toolchain
+        type: string
+        default: baseline
 
 permissions:
   contents: read
@@ -16,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      PROFILE_TOOLCHAIN: ${{ inputs.toolchain }}
       PROFILE_PYTHON: ${{ inputs.python-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -29,10 +34,27 @@ jobs:
       - name: Install published toolchain wheels
         run: |
           uv venv --python "$PROFILE_PYTHON" "$RUNNER_TEMP/evok"
-          cat > "$RUNNER_TEMP/toolchain-requirements.txt" <<'REQUIREMENTS'
+          case "$PROFILE_TOOLCHAIN" in
+            baseline)
+              expected_peaches=0.6.0
+              cat > "$RUNNER_TEMP/toolchain-requirements.txt" <<'REQUIREMENTS'
           evok==0.7.0 --hash=sha256:857a953ce3d23655968a80fe15f96861cd224edf5174e83160beb91095e1e77f
           evok-build==0.1.1 --hash=sha256:f0df1f76efbb00922f0851e694f4e593c642aa6749c565e5a7b6748a55d00f9d
           REQUIREMENTS
+              ;;
+            current)
+              expected_peaches=0.7.0
+              cat > "$RUNNER_TEMP/toolchain-requirements.txt" <<'REQUIREMENTS'
+          evok==0.8.0 --hash=sha256:d04ce1f23b9f7b5cb40dc4124353f0472b660577cbffae9c2d2ee8747bcd21a6
+          evok-build==0.2.0 --hash=sha256:6d63ddd589efb10136fa724483ac89955664404253cb7bd2035e648f62ad1940
+          REQUIREMENTS
+              ;;
+            *)
+              echo "Unknown Development Profile toolchain: $PROFILE_TOOLCHAIN" >&2
+              exit 2
+              ;;
+          esac
+          echo "PROFILE_PEACHES=$expected_peaches" >> "$GITHUB_ENV"
           uv --no-config pip install --python "$RUNNER_TEMP/evok/bin/python" \
             --default-index https://pypi.org/simple --only-binary :all: --require-hashes \
             -r "$RUNNER_TEMP/toolchain-requirements.txt"
@@ -40,7 +62,7 @@ jobs:
         run: |
           ev="$RUNNER_TEMP/evok/bin/ev"
           bash scripts/check_native.sh "$ev" "$RUNNER_TEMP/native"
-          "$ev" exec python -c 'from importlib.metadata import version; assert version("peaches") == "0.6.0"'
+          "$ev" exec python -c 'from importlib.metadata import version; import os; assert version("peaches") == os.environ["PROFILE_PEACHES"]'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
